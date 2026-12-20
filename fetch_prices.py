@@ -56,6 +56,9 @@ def main() -> None:
             round_price(entry.get("avg1")),
             round_price(entry.get("avg7")),
             round_price(entry.get("avg30")),
+            round_price(entry.get("avg-holo")),
+            round_price(entry.get("low-holo")),
+            round_price(entry.get("trend-holo")),
         ]
         # Skip entries where every price metric is missing
         if any(v is not None for v in row):
@@ -67,7 +70,17 @@ def main() -> None:
         "currency": "EUR",
         "eur_pln": round(float(eur_rate), 4),
         "eur_pln_date": eur_date,
-        "fields": ["avg", "low", "trend", "avg1", "avg7", "avg30"],
+        "fields": [
+            "avg",
+            "low",
+            "trend",
+            "avg1",
+            "avg7",
+            "avg30",
+            "avg-holo",
+            "low-holo",
+            "trend-holo",
+        ],
         "count": len(prices),
         "prices": prices,
     }
