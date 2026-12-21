@@ -3,7 +3,7 @@ name: Update Cardmarket Prices
 on:
   schedule:
     # Codziennie o 06:00 UTC (07:00 CET / 08:00 CEST)
-    - cron: "0 6 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
   push:
     branches:
