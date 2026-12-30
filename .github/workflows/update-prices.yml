@@ -10,7 +10,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,8 +25,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch
         uses: actions/checkout@v4
+
+      - name: Restore history from history branch
+        run: |
+          mkdir -p public/history
+          if git ls-remote --exit-code --heads origin history >/dev/null 2>&1; then
+            git fetch origin history --depth=1
+            git checkout origin/history -- history 2>/dev/null || true
+            if [ -d history ]; then
+              cp -a history/. public/history/
+              rm -rf history
+            fi
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,6 +47,36 @@ jobs:
 
       - name: Fetch Cardmarket prices and NBP EUR/PLN rate
         run: python fetch_prices.py
+
+      - name: Save updated history to history branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          TMP_DIR=$(mktemp -d)
+          cp -a public/history "$TMP_DIR/history"
+
+          if git ls-remote --exit-code --heads origin history >/dev/null 2>&1; then
+            git fetch origin history --depth=1
+            git checkout -B history origin/history
+          else
+            git checkout --orphan history
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          rm -rf history
+          mv "$TMP_DIR/history" history
+          rmdir "$TMP_DIR"
+
+          git add history
+          if ! git diff --cached --quiet; then
+            git commit -m "Update price history snapshot"
+            git push origin history
+          else
+            echo "No history changes to commit."
+          fi
+
+          git checkout main
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
