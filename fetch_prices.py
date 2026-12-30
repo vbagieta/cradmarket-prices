@@ -109,8 +109,6 @@ def main() -> None:
         "date": snapshot_date,
         "source_date": source_date,
         "currency": "EUR",
-        "eur_pln": eur_rate,
-        "eur_pln_date": eur_date,
         "fields": HISTORY_FIELDS,
         "count": len(history_prices),
         "prices": history_prices,
