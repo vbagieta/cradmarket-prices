@@ -3,7 +3,7 @@
 
 Outputs:
 - public/prices.json               (full daily snapshot, minified JSON)
-- public/history/YYYY-MM-DD.json.gz (compact history snapshot: avg1, avg7, avg30, avg1-holo, avg7-holo, avg30-holo)
+- public/history/YYYY-MM-DD.json.gz (compact history snapshot: avg, avg1, avg7, avg30, avg-holo, avg1-holo, avg7-holo, avg30-holo)
 - public/history/index.json        (list of all available historical dates)
 - public/index.html                (simple landing page)
 """
@@ -25,7 +25,16 @@ HISTORY_INDEX_FILE = HISTORY_DIR / "index.json"
 INDEX_FILE = OUTPUT_DIR / "index.html"
 USER_AGENT = "cradmarket-prices/1.0 (+https://github.com/vbagieta/cradmarket-prices)"
 
-HISTORY_FIELDS = ["avg1", "avg7", "avg30", "avg1-holo", "avg7-holo", "avg30-holo"]
+HISTORY_FIELDS = [
+    "avg",
+    "avg1",
+    "avg7",
+    "avg30",
+    "avg-holo",
+    "avg1-holo",
+    "avg7-holo",
+    "avg30-holo",
+]
 
 
 def fetch_json(url: str) -> dict:
