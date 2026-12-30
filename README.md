@@ -12,7 +12,7 @@ Codziennie aktualizowany plik `prices.json` z cenami kart Pokémon z Cardmarket 
   ```text
   https://vbagieta.github.io/cradmarket-prices/history/index.json
   ```
-- Dzienny snapshot historyczny (skompresowany gzip, pola: `trend`, `avg1`, `avg7`, `avg30`, `trend-holo`):
+- Dzienny snapshot historyczny (skompresowany gzip, pola: `avg1`, `avg7`, `avg30`, `avg1-holo`, `avg7-holo`, `avg30-holo`):
   ```text
   https://vbagieta.github.io/cradmarket-prices/history/YYYY-MM-DD.json.gz
   ```
