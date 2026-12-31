@@ -18,6 +18,7 @@ CARDMARKET_URL = (
     "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json"
 )
 NBP_EUR_URL = "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"
+NBP_USD_URL = "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
 OUTPUT_DIR = Path("public")
 HISTORY_DIR = OUTPUT_DIR / "history"
 OUTPUT_FILE = OUTPUT_DIR / "prices.json"
@@ -53,6 +54,12 @@ def main() -> None:
     eur_rate = round(float(nbp_data["rates"][0]["mid"]), 4)
     eur_date = nbp_data["rates"][0]["effectiveDate"]
     print(f"EUR/PLN = {eur_rate} (effective {eur_date})")
+
+    print(f"Fetching NBP USD/PLN rate from {NBP_USD_URL}...")
+    nbp_usd_data = fetch_json(NBP_USD_URL)
+    usd_rate = round(float(nbp_usd_data["rates"][0]["mid"]), 4)
+    usd_date = nbp_usd_data["rates"][0]["effectiveDate"]
+    print(f"USD/PLN = {usd_rate} (effective {usd_date})")
 
     print(f"Fetching Cardmarket Pokémon price guide from {CARDMARKET_URL}...")
     cm_data = fetch_json(CARDMARKET_URL)
@@ -93,6 +100,8 @@ def main() -> None:
         "currency": "EUR",
         "eur_pln": eur_rate,
         "eur_pln_date": eur_date,
+        "usd_pln": usd_rate,
+        "usd_pln_date": usd_date,
         "fields": ["avg", "low", "trend", "avg1", "avg7", "avg30"],
         "count": len(prices),
         "prices": prices,
